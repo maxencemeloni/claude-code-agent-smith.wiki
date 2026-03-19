@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/maxencemeloni/claude-code-agent-smith/main/assets/banner.png" alt="Claude Code Agent Smith Banner" width="100%"/>
+</p>
+
 # Claude Code Agent Smith
 
 **A meta-agent toolkit for analyzing, optimizing, and fixing Claude Code agent configurations.**
