@@ -1,11 +1,43 @@
 # Roadmap
 
-Planned features and improvements for Agent Smith.
+Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** Initial Release
+**Version:** 1.2.0
 **Status:** Stable, actively maintained
+
+---
+
+## Version History
+
+### v1.2.0 — Update Notifications (Current)
+
+- `/analyze-agent` checks for updates before analysis
+- Shows changelog between installed and latest version
+- VERSION file tracks installed version
+- Install scripts save version locally
+
+### v1.1.0 — Action Plan & Attribution
+
+- Interactive Action Plan with Accept/Reject/Defer checkboxes
+- Three effort levels: Quick Wins, Recommended, Advanced
+- Report footer with attribution links
+
+### v1.0.0 — Honesty Refactor
+
+Complete rewrite focused on accuracy and honesty:
+
+**Commands:** 8 (removed `/model-routing`, `/optimize-tools`)
+**Pillars:** 7 (removed Memory & State, Control Flow)
+
+- Only claims what can actually be measured
+- Renamed `/audit-tokens` → `/audit-context`
+- Renamed `/rate-prompts` → `/rate-instructions`
+- Added Hook Safety and MCP Integration pillars
+- Honest disclaimers about scope limitations
+
+---
 
 ## Planned Features
 
@@ -15,94 +47,56 @@ Planned features and improvements for Agent Smith.
 - GitHub Actions workflow for automated analysis
 - Pre-commit hooks for validation
 - PR comments with analysis results
-- Badge generation for README
-
-#### MCP Server Analysis
-- Analyze MCP (Model Context Protocol) server configurations
-- Validate server tool definitions
-- Check for server-side security issues
 
 #### Progress Tracking
 - Track improvements over time per project
-- Historical score graphs
+- Historical score comparisons
 - Regression detection
 
 ### Medium-Term
 
+#### Compare Mode
+- Compare two configurations side-by-side
+- Before/after analysis
+- Diff visualization
+
 #### Cost Calculator
-- Estimate token costs for agent operations
-- Compare costs across model configurations
-- Suggest cost optimization strategies
-
-#### Version Management
-- Semantic versioning for Agent Smith
-- Auto-update notifications
-- Changelog generation
-
-#### Enhanced Reporting
-- HTML report generation
-- PDF export
-- Integration with documentation sites
+- Estimate context costs for configurations
+- Suggest optimization strategies
 
 ### Long-Term
 
 #### Telemetry (Opt-In)
 - Anonymous usage statistics
 - Community benchmark comparisons
-- Aggregate best practices insights
 
-#### Agent Marketplace Integration
-- Analyze agents from community sources
-- Quality ratings for shared agents
-- Best practices enforcement
+#### Community Commands
+- User-contributed analysis commands
+- Shared best practices
 
-#### Multi-Agent Analysis
-- Analyze agent orchestration patterns
-- Inter-agent communication validation
-- Workflow optimization
+---
+
+## Recently Completed
+
+| Feature | Version |
+|---------|---------|
+| Update notifications | v1.2.0 |
+| Action plan checkboxes | v1.1.0 |
+| Honesty refactor | v1.0.0 |
+
+---
 
 ## Community Requests
 
 Have a feature request? Open an issue on [GitHub](https://github.com/maxencemeloni/claude-code-agent-smith/issues).
 
-### How to Request Features
-
-1. Check existing issues for duplicates
-2. Open a new issue with:
-   - Clear title
-   - Use case description
-   - Expected behavior
-   - Priority assessment
-
 ## Contributing
 
-Contributions welcome! See the main README for contribution guidelines.
+Contributions welcome! See the main README for guidelines.
 
 ### Areas Needing Help
 
 - Additional validation rules
 - Documentation improvements
 - Platform testing (Windows, various Linux distros)
-- Internationalization
 - Integration examples
-
-## Version History
-
-### Initial Release
-- 9 slash commands
-- 8 evaluation pillars
-- Cross-platform installation
-- Remote repository analysis
-- Auto-fix capabilities
-
-## Release Cadence
-
-- **Patches:** As needed for bug fixes
-- **Minor:** Monthly for new features
-- **Major:** When breaking changes required
-
-## Deprecation Policy
-
-- Deprecated features announced 2 versions in advance
-- Migration guides provided
-- Old features maintained for at least 2 minor versions

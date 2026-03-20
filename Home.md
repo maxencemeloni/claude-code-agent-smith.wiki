@@ -4,9 +4,9 @@
 
 # Claude Code Agent Smith
 
-**A meta-agent toolkit for analyzing, optimizing, and fixing Claude Code agent configurations.**
+**Version 1.2.0** — A toolkit for analyzing, validating, and fixing Claude Code configurations.
 
-Agent Smith is a suite of 9 slash commands that help you build better Claude Code agents by detecting issues, optimizing token usage, and ensuring best practices.
+Agent Smith is a suite of 8 slash commands that help you build better Claude Code setups by detecting issues, measuring context efficiency, and ensuring best practices.
 
 ## Quick Start
 
@@ -24,35 +24,42 @@ claude
 
 ## Features
 
-- **Full Analysis** — Rate agents across 8 quality pillars
-- **Token Optimization** — Identify and reduce token waste
-- **Model Routing** — Optimize cost with proper model selection
-- **Prompt Engineering** — Improve clarity and structure
-- **Tool Optimization** — Better tool schemas and descriptions
-- **Validation** — Check syntax and configuration errors
+- **Full Analysis** — Rate configurations across 7 evaluation areas
+- **Context Efficiency** — Measure and optimize user-configurable content
+- **Validation** — Check syntax and structure
 - **Auto-Fix** — Automatically fix common issues
-- **Scaffolding** — Generate optimized agent templates
+- **Scaffolding** — Generate configurations with best practices
+- **Update Notifications** — Know when new versions are available
 
 ## Wiki Contents
 
-- [[Commands]] — All 9 slash commands explained
-- [[Evaluation Pillars]] — The 8 dimensions agents are rated on
+- [[Commands]] — All 8 slash commands explained
+- [[Evaluation Pillars]] — The 7 dimensions configurations are rated on
 - [[Analysis Scope]] — What gets analyzed (and what doesn't)
 - [[Installation]] — Setup instructions for all platforms
-- [[Best Practices]] — Tips for building great agents
-- [[Roadmap]] — Planned features and improvements
+- [[Best Practices]] — Tips for building great configurations
+- [[Roadmap]] — Planned features and version history
 
 ## Why Agent Smith?
 
-When building Claude Code agents, common problems include:
+When configuring Claude Code, common problems include:
 
-- Contradictions across configuration files
-- Duplicated content that wastes tokens
-- Inefficient model routing (using Opus when Haiku suffices)
-- Missing security rules for sensitive files
-- Vague tool schemas that confuse the model
+- Missing `.claudeignore` patterns (node_modules, .git, etc.)
+- Missing security deny rules for sensitive files
+- Duplicated content across instruction files
+- Embedded file contents instead of references
+- Dangerous commands in hooks
 
 Agent Smith detects and helps fix all of these issues.
+
+## Honest About Scope
+
+We measure what you can configure:
+- Your instruction files, commands, and agents
+- Your .claudeignore coverage
+- Your settings.json permissions
+
+We **cannot** measure Claude Code's internal system prompt or tool schemas.
 
 ## License
 

@@ -1,120 +1,90 @@
 # Commands
 
-Agent Smith provides 9 slash commands organized into analysis and utility commands.
+Agent Smith provides 8 slash commands organized into analysis and utility commands.
 
 ## Core Analysis Commands
 
 ### `/analyze-agent`
 
-**Full comprehensive analysis** — The flagship command that rates your agent across all 8 pillars.
+**Full comprehensive analysis** — The flagship command that rates your configuration across all 7 pillars.
 
 ```
 /analyze-agent                          # Analyze current project
-/analyze-agent https://github.com/...   # Analyze remote repo
 /analyze-agent /path/to/project         # Analyze local path
 ```
 
-**Output includes:**
-- Ratings table (1-10 for each of 8 pillars)
-- Issues categorized by severity (Critical, High Impact, Nice-to-have)
-- Before/after optimization examples
-- Token savings estimates
-- Actionable recommendation roadmap
+**Features:**
+- Checks for updates before analysis (v1.2.0+)
+- Ratings table (1-10 for each of 7 pillars)
+- Issues categorized by severity (Critical, Important, Suggestions)
+- Content overview with token estimates
+- Interactive Action Plan with Accept/Reject/Defer checkboxes
 - Optional: Save as `AGENT_SMITH_REPORT.md`
 
 ### `/quick-rate`
 
-**Rapid 5-minute assessment** — Get quick ratings without deep analysis.
+**Rapid assessment** — Get quick ratings without deep analysis.
 
 ```
 /quick-rate
 ```
 
 **Output includes:**
-- Snapshot ratings across all 8 pillars
-- Quick strengths/issues summary
+- Snapshot ratings across all pillars
+- Quick checks table (✓/✗)
+- Strengths and concerns
 - Quick-win checklist
-- Potential false positive flags
 
 ## Specialized Analysis Commands
 
-### `/audit-tokens`
+### `/audit-context`
 
-**Token optimization focused** — Find and eliminate token waste.
-
-```
-/audit-tokens
-```
-
-**Output includes:**
-- Approximate token counts for prompts/config
-- Redundant/duplicated sections identified
-- Wasteful patterns highlighted
-- Savings potential (Conservative/Moderate/Aggressive)
-- Before/after token comparisons
-
-### `/model-routing`
-
-**Model selection strategy** — Optimize costs with proper model routing.
+**Context efficiency focused** — Measure and optimize user-configurable content.
 
 ```
-/model-routing
+/audit-context
 ```
 
 **Output includes:**
-- Tasks categorized by complexity (Simple/Moderate/Complex/Critical)
-- Optimal model recommendations (Haiku/Sonnet/Opus)
-- Cost savings calculations
-- Routing decision matrix
-- Implementation examples
+- Content inventory with token estimates
+- Optimization opportunities with savings
+- Duplication detection
+- Clear scope disclaimer (measures user content, not system prompt)
 
-### `/rate-prompts`
+### `/rate-instructions`
 
-**Prompt engineering deep-dive** — Improve prompt quality.
+**Instruction quality deep-dive** — Improve CLAUDE.md and similar files.
 
 ```
-/rate-prompts
+/rate-instructions
 ```
 
-**Evaluates prompts on:**
-- Clarity
-- Structure
+**Evaluates on:**
+- Clarity and structure
 - Completeness
-- Efficiency
-- Robustness
+- Efficiency (references vs copies)
+- Contradictions
 
-**Output includes:**
-- Anti-patterns identified
-- Best practices recommendations
-- Before/after optimization examples
-- Line-level improvements
+### `/optimize-commands`
 
-### `/optimize-tools`
-
-**Tool schema optimization** — Better tool definitions.
+**Command quality analysis** — Better slash command design.
 
 ```
-/optimize-tools
+/optimize-commands
 ```
 
-**Rates tool definitions on:**
-- Naming
-- Description
-- Parameters
-- Granularity
-- Error Handling
-- Response Design
-
-**Output includes:**
-- Better tool name/description suggestions
-- Merge/split recommendations
-- Token impact quantification
+**Checks:**
+- Clear naming
+- $ARGUMENTS handling
+- Output format definition
+- Appropriate scope
+- Redundancy between commands
 
 ## Utility Commands
 
 ### `/validate-agent`
 
-**Quick validation checks** — Fast syntax and configuration verification.
+**Quick validation checks** — Fast syntax and structure verification.
 
 ```
 /validate-agent
@@ -122,17 +92,17 @@ Agent Smith provides 9 slash commands organized into analysis and utility comman
 
 **Checks:**
 - JSON syntax in settings files
-- File references exist (no broken paths)
-- Command markdown structure
-- hooks.json validity
+- File references exist
+- .claudeignore exists and includes .git/
+- hooks.json validity (if present)
 - Dangerous shell commands
-- Duplicate command names
+- MCP server configuration
 
 **Output:** PASS/WARN/FAIL with detailed breakdown
 
 ### `/create-agent`
 
-**Scaffold new agent** — Generate optimized starter template.
+**Scaffold new configuration** — Generate optimized starter template.
 
 ```
 /create-agent
@@ -140,9 +110,9 @@ Agent Smith provides 9 slash commands organized into analysis and utility comman
 
 **Creates:**
 - `.claude/` directory structure
-- `CLAUDE.md` with best practices
 - `settings.json` with security deny rules
-- `.claudeignore` file
+- `CLAUDE.md` template
+- `.claudeignore` (from .gitignore if available, or project-type defaults)
 - Example command template
 
 ### `/fix-agent`
@@ -154,25 +124,39 @@ Agent Smith provides 9 slash commands organized into analysis and utility comman
 ```
 
 **Fixes:**
-- Security issues (adds missing deny rules)
+- Missing `.claudeignore` (creates from .gitignore)
+- Missing `.git/` pattern
+- Missing security deny rules
 - JSON syntax errors
-- Contradictions between files
-- Duplicate consolidation
-- Copied content → file references
-- Missing `.claudeignore`
+- Structure issues
 
-Always shows changes before applying and offers backup creation.
+Always shows changes before applying. Flags dangerous items for manual review.
 
 ## Command Comparison
 
 | Command | Speed | Depth | Output |
 |---------|-------|-------|--------|
-| `/analyze-agent` | Slow | Deep | Full report |
+| `/analyze-agent` | Medium | Deep | Full report with action plan |
 | `/quick-rate` | Fast | Surface | Quick ratings |
-| `/audit-tokens` | Medium | Focused | Token analysis |
-| `/model-routing` | Medium | Focused | Cost optimization |
-| `/rate-prompts` | Medium | Focused | Prompt quality |
-| `/optimize-tools` | Medium | Focused | Tool schemas |
+| `/audit-context` | Medium | Focused | Token analysis |
+| `/rate-instructions` | Medium | Focused | Instruction quality |
+| `/optimize-commands` | Medium | Focused | Command quality |
 | `/validate-agent` | Fast | Syntax | PASS/WARN/FAIL |
-| `/create-agent` | Fast | N/A | New project |
+| `/create-agent` | Fast | N/A | New configuration |
 | `/fix-agent` | Medium | Deep | Auto-repairs |
+
+## Removed Commands
+
+The following commands were removed in v1.0.0:
+
+| Command | Reason |
+|---------|--------|
+| `/model-routing` | Model routing is not user-configurable in Claude Code |
+| `/optimize-tools` | Built-in tool schemas are not user-modifiable |
+
+## Renamed Commands
+
+| Old Name | New Name | Reason |
+|----------|----------|--------|
+| `/audit-tokens` | `/audit-context` | We measure user content, not total tokens |
+| `/rate-prompts` | `/rate-instructions` | We analyze instructions, not system prompts |
