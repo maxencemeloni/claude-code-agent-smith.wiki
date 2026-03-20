@@ -4,14 +4,18 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.3.0
+**Version:** 1.3.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.3.0 — Security-First Rebalancing (Current)
+### v1.3.1 — Interactive Report Save Prompt (Current)
+
+- **Interactive save prompt** — `/analyze-agent` now uses `AskUserQuestion` for an arrow-selectable Yes/No prompt when saving the report
+
+### v1.3.0 — Security-First Rebalancing
 
 - **Pillar weight rebalancing** — Security now 20% (was 5%), Instruction Clarity 20% (was 25%), Context Efficiency 15% (was 20%), MCP Integration 5% (was 10%)
 - **Reduced redundancy** — Commands now reference `AGENT_SMITH.md` for pillar definitions
@@ -86,6 +90,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Interactive report save prompt | v1.3.1 |
 | Security-first rebalancing | v1.3.0 |
 | Update notifications | v1.2.0 |
 | Action plan checkboxes | v1.1.0 |
