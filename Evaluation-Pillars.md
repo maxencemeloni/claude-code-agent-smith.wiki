@@ -5,14 +5,14 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 ## Overview
 
 | Pillar | Weight | Focus |
-|--------|--------|-------|
-| Configuration Quality | 15% | settings.json structure, deny/allow rules |
-| Instruction Clarity | 25% | CLAUDE.md quality, structure, contradictions |
-| Context Efficiency | 20% | .claudeignore coverage, references vs copies |
+|--------|:------:|-------|
+| Security Posture | 20% | Sensitive file protection, dangerous patterns |
+| Instruction Clarity | 20% | Clear, unambiguous instructions |
+| Configuration Quality | 15% | Settings structure, allow rules |
+| Context Efficiency | 15% | .claudeignore coverage, references vs copies |
 | Command Design | 15% | Custom command quality, naming, structure |
 | Hook Safety | 10% | hooks.json validity, dangerous commands |
-| MCP Integration | 10% | MCP server configuration quality |
-| Security Posture | 5% | Sensitive file protection, dangerous patterns |
+| MCP Integration | 5% | MCP server configuration quality |
 
 ## What We Measure vs. What We Can't
 
@@ -32,26 +32,28 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 
 ## Detailed Breakdown
 
-### 1. Configuration Quality (15%)
+### 1. Security Posture (20%)
 
-**What it measures:** Structure and completeness of `.claude/settings.json`
+**What it measures:** Overall security of the configuration
 
 **High scores require:**
-- Valid JSON syntax
-- Deny rules cover sensitive files (.env, secrets/, *.pem, *.key)
-- Allow rules are specific (not overly broad like `Bash(*)`)
-- MCP servers properly defined (if present)
+- Deny rules for `.env` files
+- Deny rules for secrets directories
+- Deny rules for key files (`.pem`, `.key`)
+- No hardcoded secrets in instructions
+- Safe hook commands
+- No `Bash(*)` patterns
 
 **Scoring:**
 | Score | Meaning |
 |-------|---------|
-| 9-10 | Complete deny rules, specific allows, valid structure |
-| 7-8 | Good coverage, minor gaps |
-| 5-6 | Basic rules, some overly broad patterns |
-| 3-4 | Missing critical protections |
-| 1-2 | Invalid or missing configuration |
+| 9-10 | Comprehensive protection |
+| 7-8 | Good security, minor gaps |
+| 5-6 | Basic protection only |
+| 3-4 | Missing critical rules |
+| 1-2 | Actively dangerous |
 
-### 2. Instruction Clarity (25%)
+### 2. Instruction Clarity (20%)
 
 **What it measures:** Quality of `CLAUDE.md` and similar instruction files
 
@@ -72,7 +74,26 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Confusing or contradictory |
 | 1-2 | Missing or broken |
 
-### 3. Context Efficiency (20%)
+### 3. Configuration Quality (15%)
+
+**What it measures:** Structure and completeness of `.claude/settings.json`
+
+**High scores require:**
+- Valid JSON syntax
+- Specific (not overly broad) allow rules
+- Proper MCP server configuration
+- Logical file organization
+
+**Scoring:**
+| Score | Meaning |
+|-------|---------|
+| 9-10 | Valid structure, specific allows, well-organized |
+| 7-8 | Good structure, minor gaps |
+| 5-6 | Basic structure, some overly broad patterns |
+| 3-4 | Malformed or incomplete |
+| 1-2 | Invalid or missing configuration |
+
+### 4. Context Efficiency (15%)
 
 **What it measures:** How well the configuration minimizes unnecessary context
 
@@ -94,7 +115,7 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Missing .claudeignore or embedded content |
 | 1-2 | No filtering configured |
 
-### 4. Command Design (15%)
+### 5. Command Design (15%)
 
 **What it measures:** Quality of custom slash commands in `.claude/commands/`
 
@@ -114,7 +135,7 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Confusing or overlapping |
 | 1-2 | No commands or broken |
 
-### 5. Hook Safety (10%)
+### 6. Hook Safety (10%)
 
 **What it measures:** Safety and correctness of `.claude/hooks.json`
 
@@ -136,7 +157,7 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Dangerous commands present |
 | 1-2 | Invalid or critically unsafe |
 
-### 6. MCP Integration (10%)
+### 7. MCP Integration (5%)
 
 **What it measures:** Quality of MCP server configurations
 
@@ -158,31 +179,12 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Misconfigured or risky |
 | 1-2 | Broken or dangerous |
 
-### 7. Security Posture (5%)
-
-**What it measures:** Overall security of the configuration
-
-**High scores require:**
-- Deny rules for sensitive files
-- No `Bash(*)` in allow rules
-- Hooks don't run dangerous commands
-- MCP servers don't have excessive permissions
-- No hardcoded secrets in instruction files
-
-**Scoring:**
-| Score | Meaning |
-|-------|---------|
-| 9-10 | Comprehensive protection |
-| 7-8 | Good security, minor gaps |
-| 5-6 | Basic protection only |
-| 3-4 | Missing critical rules |
-| 1-2 | Actively dangerous |
-
 ## Calculating Overall Score
 
 ```
-Overall = (ConfigQuality × 0.15) + (Instructions × 0.25) + (Context × 0.20) +
-          (Commands × 0.15) + (Hooks × 0.10) + (MCP × 0.10) + (Security × 0.05)
+Overall = (Security × 0.20) + (Instructions × 0.20) + (Configuration × 0.15) +
+          (Context × 0.15) + (Commands × 0.15) + (Hooks × 0.10) +
+          (MCP × 0.05)
 ```
 
 Pillars marked N/A are excluded; remaining weights are normalized.

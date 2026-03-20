@@ -4,14 +4,20 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.2.0 — Update Notifications (Current)
+### v1.3.0 — Security-First Rebalancing (Current)
+
+- **Pillar weight rebalancing** — Security now 20% (was 5%), Instruction Clarity 20% (was 25%), Context Efficiency 15% (was 20%), MCP Integration 5% (was 10%)
+- **Reduced redundancy** — Commands now reference `AGENT_SMITH.md` for pillar definitions
+- **Fixed overpromising** — `fix-agent.md` clarifies that fixes are manual edits
+
+### v1.2.0 — Update Notifications
 
 - `/analyze-agent` checks for updates before analysis
 - Shows changelog between installed and latest version
@@ -80,6 +86,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Security-first rebalancing | v1.3.0 |
 | Update notifications | v1.2.0 |
 | Action plan checkboxes | v1.1.0 |
 | Honesty refactor | v1.0.0 |
