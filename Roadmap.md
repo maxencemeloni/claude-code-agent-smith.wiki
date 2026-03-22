@@ -4,14 +4,19 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.0.2
+**Version:** 2.0.3
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.0.2 — Remove Legacy Install Scripts (Current)
+### v2.0.3 — Remove Legacy Install Scripts (Current)
+
+- **Deleted legacy scripts** — Removed `install.sh`, `install.ps1`, `uninstall.sh`, `uninstall.ps1` from repo
+- **Cleaned up dev commands** — All references now point to plugin install method
+
+### v2.0.2 — Remove Legacy Install References
 
 - **Removed legacy install references** — Plugin system is the only install method
 - **Simplified docs** — No more collapsible legacy section in README
@@ -145,7 +150,8 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
-| Remove legacy install scripts | v2.0.2 |
+| Delete legacy install/uninstall scripts | v2.0.3 |
+| Remove legacy install references | v2.0.2 |
 | Marketplace discovery | v2.0.1 |
 | Plugin distribution | v2.0.0 |
 | Unified interactive workflow (9→2 commands) | v1.5.0 |
