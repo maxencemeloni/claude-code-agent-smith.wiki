@@ -1,6 +1,6 @@
 # Commands
 
-Agent Smith provides 8 slash commands organized into analysis and utility commands.
+Agent Smith provides 9 slash commands organized into analysis and utility commands.
 
 ## Core Analysis Commands
 
@@ -131,6 +131,21 @@ Agent Smith provides 8 slash commands organized into analysis and utility comman
 
 Always shows changes before applying. Flags dangerous items for manual review.
 
+### `/agent-smith-version`
+
+**Version and update check** — Check installed version and update if available.
+
+```
+/agent-smith-version
+```
+
+**Features:**
+- Displays current installed version
+- Fetches latest version from GitHub
+- Shows changelog between versions if update available
+- Interactive prompt to update (runs `git pull && ./install.sh`)
+- Detects development versions (local > remote)
+
 ## Command Comparison
 
 | Command | Speed | Depth | Output |
@@ -143,6 +158,7 @@ Always shows changes before applying. Flags dangerous items for manual review.
 | `/validate-agent` | Fast | Syntax | PASS/WARN/FAIL |
 | `/create-agent` | Fast | N/A | New configuration |
 | `/fix-agent` | Medium | Deep | Auto-repairs |
+| `/agent-smith-version` | Fast | N/A | Version info + update |
 
 ## Removed Commands
 

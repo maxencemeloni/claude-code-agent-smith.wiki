@@ -4,14 +4,22 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.4.0
+**Version:** 1.4.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.4.0 — Extended Scope & CLI Branding (Current)
+### v1.4.1 — Version Command & Fixes (Current)
+
+- **New `/agent-smith-version` command** — Dedicated command to check installed version, fetch latest from GitHub, show changelog, and offer interactive update
+- **Fixed `/analyze-agent` version check** — Explicit tool usage instructions for reliable execution
+- **Fixed `/analyze-agent` save prompt** — `AskUserQuestion` now uses exact JSON parameters
+- **Fixed uninstall scripts** — Were outdated (pre-v1.0.0 commands only), now include all 9 commands
+- **Install script branding** — Post-install output now shows `[Agent Smith]` prefix
+
+### v1.4.0 — Extended Scope & CLI Branding
 
 - **Expanded analysis scope** — Now analyzes agents, skills, modular rules, and contexts alongside existing commands/settings/hooks
 - **Pillar rename** — "Command Design" → "Command & Extension Design" — evaluates commands, agents, and skills
@@ -108,6 +116,8 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Version command & bug fixes | v1.4.1 |
+| Extended scope & CLI branding | v1.4.0 |
 | Context management advice & developer clarity | v1.3.2 |
 | Interactive report save prompt | v1.3.1 |
 | Security-first rebalancing | v1.3.0 |
