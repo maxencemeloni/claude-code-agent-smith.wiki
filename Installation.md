@@ -28,20 +28,15 @@ cd claude-code-agent-smith
 
 ## What Gets Installed
 
-The installer copies all 9 command files to your global Claude Code commands directory:
+The installer copies command files to your global Claude Code commands directory:
 
 ```
 ~/.claude/commands/
 ├── analyze-agent.md
-├── audit-tokens.md
-├── create-agent.md
-├── fix-agent.md
-├── model-routing.md
-├── optimize-tools.md
-├── quick-rate.md
-├── rate-prompts.md
-└── validate-agent.md
+└── create-agent.md
 ```
+
+It also cleans up any previously installed commands that have been consolidated.
 
 ## Verifying Installation
 
@@ -54,9 +49,7 @@ claude
 
 Then type `/` and you should see the Agent Smith commands in the autocomplete:
 - `/analyze-agent`
-- `/audit-tokens`
-- `/quick-rate`
-- etc.
+- `/create-agent`
 
 ## Manual Installation
 
@@ -104,14 +97,7 @@ Remove the command files:
 
 ```bash
 rm ~/.claude/commands/analyze-agent.md
-rm ~/.claude/commands/audit-tokens.md
 rm ~/.claude/commands/create-agent.md
-rm ~/.claude/commands/fix-agent.md
-rm ~/.claude/commands/model-routing.md
-rm ~/.claude/commands/optimize-tools.md
-rm ~/.claude/commands/quick-rate.md
-rm ~/.claude/commands/rate-prompts.md
-rm ~/.claude/commands/validate-agent.md
 ```
 
 ## Troubleshooting

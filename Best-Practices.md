@@ -43,7 +43,7 @@ Each issue should be formatted as:
 ```
 
 ### Don't: Contradict Yourself
-Ensure instructions across files are consistent. Use `/validate-agent` to check.
+Ensure instructions across files are consistent. Use `/analyze-agent` to check.
 
 ### Do: Structure with Headers
 ```markdown
@@ -227,4 +227,4 @@ To modify the analysis rules:
 - [ ] Use descriptive tool names
 - [ ] Add error handling guidance
 
-Run `/quick-rate` to see your current scores and identify quick improvements.
+Run `/analyze-agent` to see your current scores and identify quick improvements.

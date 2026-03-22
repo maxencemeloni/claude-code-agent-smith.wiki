@@ -1,107 +1,71 @@
 # Commands
 
-Agent Smith provides 9 slash commands organized into analysis and utility commands.
+Agent Smith provides 2 slash commands: one for analysis and one for scaffolding.
 
-## Core Analysis Commands
+## `/analyze-agent`
 
-### `/analyze-agent`
-
-**Full comprehensive analysis** — The flagship command that rates your configuration across all 7 pillars.
+**Full configuration analysis with interactive fix workflow** — The main command that analyzes, triages, and fixes your configuration.
 
 ```
 /analyze-agent                          # Analyze current project
 /analyze-agent /path/to/project         # Analyze local path
 ```
 
-**Features:**
-- Checks for updates before analysis (v1.2.0+)
-- Ratings table (1-10 for each of 7 pillars)
-- Issues categorized by severity (Critical, Important, Suggestions)
-- Content overview with token estimates
-- Interactive Action Plan with Accept/Reject/Defer checkboxes
-- Optional: Save as `AGENT_SMITH_REPORT.md`
+### Workflow
 
-### `/quick-rate`
+1. **Analyze** — Validates structure, scores all 7 pillars, measures tokens, rates instructions and extensions
+2. **Save Report** — Writes full report to `AGENT_SMITH_REPORT.md`
+3. **Triage** — Pick a category: Quick Wins, Recommended, or Advanced
+4. **Decide** — For each finding: Yes (apply) / No (skip) / Custom instruction
+5. **Execute** — Review the execution plan, confirm, and apply all changes
 
-**Rapid assessment** — Get quick ratings without deep analysis.
+### What It Includes
 
-```
-/quick-rate
-```
+This single command absorbs everything the previous specialized commands did:
 
-**Output includes:**
-- Snapshot ratings across all pillars
-- Quick checks table (✓/✗)
-- Strengths and concerns
-- Quick-win checklist
+| Capability | Previously | Now |
+|------------|-----------|-----|
+| Structure & syntax validation | `/validate-agent` | Phase 1: Discovery & Validation |
+| Token measurement & optimization | `/audit-context` | Content Overview section |
+| Instruction quality analysis | `/rate-instructions` | Instruction Clarity pillar detail |
+| Command, agent, skill quality | `/optimize-commands` | Extension Quality Detail section |
+| Auto-fix common issues | `/fix-agent` | Execution phase (Phase 7) |
+| Quick ratings | `/quick-rate` | Pillar Scores table |
 
-## Specialized Analysis Commands
+### Report Contents
 
-### `/audit-context`
+- **Pillar Scores** — 7-pillar ratings with notes
+- **Findings** — Categorized by severity (Critical, Important, Suggestions)
+- **Content Overview** — File inventory with line counts, character counts, token estimates
+- **Instruction Quality Detail** — Per-file scores (clarity, structure, completeness, efficiency, usefulness)
+- **Extension Quality Detail** — Per-command/agent/skill ratings
+- **Action Plan** — Items grouped by effort level (Quick Wins, Recommended, Advanced)
 
-**Context efficiency focused** — Measure and optimize user-configurable content.
+### Interactive Triage
 
-```
-/audit-context
-```
-
-**Output includes:**
-- Content inventory with token estimates
-- Optimization opportunities with savings
-- Duplication detection
-- Clear scope disclaimer (measures user content, not system prompt)
-
-### `/rate-instructions`
-
-**Instruction quality deep-dive** — Improve CLAUDE.md and similar files.
+After the report is saved and displayed, you choose what to address:
 
 ```
-/rate-instructions
+Which category do you want to address?
+  A) Quick Wins     — Low-effort fixes
+  B) Recommended    — Medium-effort improvements
+  C) Advanced       — High-effort optimizations
+  D) All categories — Walk through everything
+  E) Done           — Just the report, no changes
 ```
 
-**Evaluates on:**
-- Clarity and structure
-- Completeness
-- Efficiency (references vs copies)
-- Contradictions
+For each item, you decide:
+- **Yes** — Apply the fix
+- **No** — Skip
+- **Other** — Type a custom instruction
 
-### `/optimize-commands`
+Then Agent Smith builds an **Execution Plan** showing all your decisions, asks for confirmation, and applies the changes.
 
-**Command, agent, and skill quality analysis** — Better extension design.
+---
 
-```
-/optimize-commands
-```
+## `/create-agent`
 
-**Checks:**
-- Commands: clear naming, $ARGUMENTS handling, output format, scope
-- Agents: frontmatter validation, model choice, tool scoping, role clarity
-- Skills: structure, frontmatter, activation triggers, security (external URLs)
-- Redundancy between commands
-
-## Utility Commands
-
-### `/validate-agent`
-
-**Quick validation checks** — Fast syntax and structure verification.
-
-```
-/validate-agent
-```
-
-**Checks:**
-- JSON syntax in settings files
-- File references exist
-- .claudeignore exists and includes .git/
-- hooks.json validity (if present)
-- Dangerous shell commands
-- MCP server configuration
-
-**Output:** PASS/WARN/FAIL with detailed breakdown
-
-### `/create-agent`
-
-**Scaffold new configuration** — Generate optimized starter template.
+**Scaffold new configuration** — Generate an optimized starter template.
 
 ```
 /create-agent
@@ -114,64 +78,32 @@ Agent Smith provides 9 slash commands organized into analysis and utility comman
 - `.claudeignore` (from .gitignore if available, or project-type defaults)
 - Example command template
 
-### `/fix-agent`
-
-**Auto-fix common issues** — Automatically repair problems.
-
-```
-/fix-agent
-```
-
-**Fixes:**
-- Missing `.claudeignore` (creates from .gitignore)
-- Missing `.git/` pattern
-- Missing security deny rules
-- JSON syntax errors
-- Structure issues
-
-Always shows changes before applying. Flags dangerous items for manual review.
-
-### `/agent-smith-version`
-
-**Version and update check** — Check installed version and update if available.
-
-```
-/agent-smith-version
-```
-
-**Features:**
-- Displays current installed version
-- Fetches latest version from GitHub
-- Shows changelog between versions if update available
-- Interactive prompt to update (runs `git pull && ./install.sh`)
-- Detects development versions (local > remote)
-
-## Command Comparison
-
-| Command | Speed | Depth | Output |
-|---------|-------|-------|--------|
-| `/analyze-agent` | Medium | Deep | Full report with action plan |
-| `/quick-rate` | Fast | Surface | Quick ratings |
-| `/audit-context` | Medium | Focused | Token analysis |
-| `/rate-instructions` | Medium | Focused | Instruction quality |
-| `/optimize-commands` | Medium | Focused | Command, agent, and skill quality |
-| `/validate-agent` | Fast | Syntax | PASS/WARN/FAIL |
-| `/create-agent` | Fast | N/A | New configuration |
-| `/fix-agent` | Medium | Deep | Auto-repairs |
-| `/agent-smith-version` | Fast | N/A | Version info + update |
+---
 
 ## Removed Commands
 
-The following commands were removed in v1.0.0:
+The following commands were consolidated into `/analyze-agent` in v1.5.0:
+
+| Command | Absorbed Into |
+|---------|--------------|
+| `/quick-rate` | Pillar Scores table |
+| `/audit-context` | Content Overview section |
+| `/validate-agent` | Phase 1: Discovery & Validation |
+| `/rate-instructions` | Instruction Clarity pillar |
+| `/optimize-commands` | Extension Quality Detail |
+| `/fix-agent` | Execution phase |
+| `/agent-smith-version` | Phase 0: Version Check |
+
+Previously removed in v1.0.0:
 
 | Command | Reason |
 |---------|--------|
 | `/model-routing` | Model routing is not user-configurable in Claude Code |
 | `/optimize-tools` | Built-in tool schemas are not user-modifiable |
 
-## Renamed Commands
+Previously renamed (then consolidated):
 
-| Old Name | New Name | Reason |
-|----------|----------|--------|
+| Old Name | Intermediate Name | Reason |
+|----------|-------------------|--------|
 | `/audit-tokens` | `/audit-context` | We measure user content, not total tokens |
 | `/rate-prompts` | `/rate-instructions` | We analyze instructions, not system prompts |
