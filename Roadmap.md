@@ -4,14 +4,22 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.5.0
+**Version:** 2.0.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.5.0 — Unified Interactive Workflow (Current)
+### v2.0.0 — Plugin Distribution (Current)
+
+- **Claude Code plugin format** — Install with `claude plugin install agent-smith` instead of `install.sh`
+- **Plugin manifest** — `.claude-plugin/plugin.json` and root-level `commands/` directory
+- **Simplified rule loading** — Commands use `${CLAUDE_PLUGIN_ROOT}/AGENT_SMITH.md` directly
+- **Automatic updates** — Handled by plugin system (`claude plugin update agent-smith`)
+- **Legacy install preserved** — `install.sh` / `install.ps1` still work
+
+### v1.5.0 — Unified Interactive Workflow
 
 - **Consolidated 9 commands into 2** — `/analyze-agent` absorbs validation, context audit, instruction rating, command optimization, and auto-fix. `/create-agent` stays separate.
 - **New interactive workflow** — Analyze → Save Report → Triage (pick category) → Decide (Yes/No/Custom per item) → Execute (confirm and apply)
@@ -127,6 +135,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Plugin distribution | v2.0.0 |
 | Unified interactive workflow (9→2 commands) | v1.5.0 |
 | Fix AGENT_SMITH.md loading in user projects | v1.4.2 |
 | Version command & bug fixes | v1.4.1 |
