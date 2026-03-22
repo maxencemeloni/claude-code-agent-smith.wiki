@@ -9,10 +9,14 @@ Agent Smith is a Claude Code plugin. Install it with one command.
 ## Install
 
 ```bash
+# 1. Add the marketplace (one-time)
+claude plugin marketplace add maxencemeloni/claude-code-agent-smith
+
+# 2. Install the plugin
 claude plugin install agent-smith
 ```
 
-That's it. Works on Mac, Linux, and Windows.
+Works on Mac, Linux, and Windows.
 
 ## Verifying Installation
 

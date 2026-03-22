@@ -4,14 +4,19 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.0.0
+**Version:** 2.0.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.0.0 — Plugin Distribution (Current)
+### v2.0.1 — Marketplace Discovery (Current)
+
+- **Added `marketplace.json`** — Enables remote plugin installation via marketplace system
+- **Updated install flow** — Two-step: add marketplace, then install plugin
+
+### v2.0.0 — Plugin Distribution
 
 - **Claude Code plugin format** — Install with `claude plugin install agent-smith` instead of `install.sh`
 - **Plugin manifest** — `.claude-plugin/plugin.json` and root-level `commands/` directory
@@ -135,6 +140,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Marketplace discovery | v2.0.1 |
 | Plugin distribution | v2.0.0 |
 | Unified interactive workflow (9→2 commands) | v1.5.0 |
 | Fix AGENT_SMITH.md loading in user projects | v1.4.2 |
