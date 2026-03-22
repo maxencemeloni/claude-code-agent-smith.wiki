@@ -4,14 +4,19 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.3.1
+**Version:** 1.3.2
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.3.1 — Interactive Report Save Prompt (Current)
+### v1.3.2 — Context Management Advice & Developer Clarity (Current)
+
+- **`/compact` session management tip** — `/audit-context` recommends running `/compact` early, scaled by config footprint size
+- **Suggestion intent clarity** — `CLAUDE.md` now distinguishes "for users" vs "for the tool" suggestions
+
+### v1.3.1 — Interactive Report Save Prompt
 
 - **Interactive save prompt** — `/analyze-agent` now uses `AskUserQuestion` for an arrow-selectable Yes/No prompt when saving the report
 
@@ -90,6 +95,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Context management advice & developer clarity | v1.3.2 |
 | Interactive report save prompt | v1.3.1 |
 | Security-first rebalancing | v1.3.0 |
 | Update notifications | v1.2.0 |
