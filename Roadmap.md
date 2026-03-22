@@ -4,14 +4,27 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.3.2
+**Version:** 1.4.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.3.2 — Context Management Advice & Developer Clarity (Current)
+### v1.4.0 — Extended Scope & CLI Branding (Current)
+
+- **Expanded analysis scope** — Now analyzes agents, skills, modular rules, and contexts alongside existing commands/settings/hooks
+- **Pillar rename** — "Command Design" → "Command & Extension Design" — evaluates commands, agents, and skills
+- **Deeper security checks** — Hardcoded paths, `--no-verify` bypasses, external URL risks, zero-width Unicode, overly broad agent permissions
+- **MCP hygiene** — Warns on >10 active MCPs, flags hardcoded API keys, recommends `disabledMcpServers`
+- **Token optimization settings** — `/audit-context` checks for `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`, `MAX_THINKING_TOKENS`, `CLAUDE_CODE_SUBAGENT_MODEL`
+- **Hook event expansion** — Full event set validation including `SessionStart`, `SessionEnd`, `PreCompact`, `UserPromptSubmit`
+- **CLI branding** — All commands show `[Agent Smith]` in the Claude Code command picker
+- **`/validate-agent`** — New sections for agents, skills, and rules validation
+- **`/optimize-commands`** — Now evaluates agents and skills alongside commands
+- **`/rate-instructions`** — Now covers modular rules and context files
+
+### v1.3.2 — Context Management Advice & Developer Clarity
 
 - **`/compact` session management tip** — `/audit-context` recommends running `/compact` early, scaled by config footprint size
 - **Suggestion intent clarity** — `CLAUDE.md` now distinguishes "for users" vs "for the tool" suggestions

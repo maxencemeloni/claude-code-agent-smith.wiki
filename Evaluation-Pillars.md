@@ -10,7 +10,7 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | Instruction Clarity | 20% | Clear, unambiguous instructions |
 | Configuration Quality | 15% | Settings structure, allow rules |
 | Context Efficiency | 15% | .claudeignore coverage, references vs copies |
-| Command Design | 15% | Custom command quality, naming, structure |
+| Command & Extension Design | 15% | Commands, agents, skills: quality, naming, structure |
 | Hook Safety | 10% | hooks.json validity, dangerous commands |
 | MCP Integration | 5% | MCP server configuration quality |
 
@@ -115,16 +115,14 @@ Agent Smith rates Claude Code configurations across 7 dimensions, each weighted 
 | 3-4 | Missing .claudeignore or embedded content |
 | 1-2 | No filtering configured |
 
-### 5. Command Design (15%)
+### 5. Command & Extension Design (15%)
 
-**What it measures:** Quality of custom slash commands in `.claude/commands/`
+**What it measures:** Quality of custom commands, agents, and skills
 
 **High scores require:**
-- Clear, descriptive names
-- Handles `$ARGUMENTS` appropriately
-- Defines expected output format
-- Appropriate scope (not trying to do too much)
-- No redundancy between commands
+- **Commands** (`.claude/commands/*.md`): Clear names, handles `$ARGUMENTS`, defined output, appropriate scope, no redundancy
+- **Agents** (`.claude/agents/*.md`): YAML frontmatter with `model` and `tools`, appropriate model choice (haiku for workers, sonnet for main, opus for complex), scoped tool permissions
+- **Skills** (`.claude/skills/**/SKILL.md`): Frontmatter with `name`/`description`, "When to Activate" section, concrete examples, no external URLs without security guardrails
 
 **Scoring:**
 | Score | Meaning |

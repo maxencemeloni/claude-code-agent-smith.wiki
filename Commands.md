@@ -67,17 +67,16 @@ Agent Smith provides 8 slash commands organized into analysis and utility comman
 
 ### `/optimize-commands`
 
-**Command quality analysis** — Better slash command design.
+**Command, agent, and skill quality analysis** — Better extension design.
 
 ```
 /optimize-commands
 ```
 
 **Checks:**
-- Clear naming
-- $ARGUMENTS handling
-- Output format definition
-- Appropriate scope
+- Commands: clear naming, $ARGUMENTS handling, output format, scope
+- Agents: frontmatter validation, model choice, tool scoping, role clarity
+- Skills: structure, frontmatter, activation triggers, security (external URLs)
 - Redundancy between commands
 
 ## Utility Commands
@@ -140,7 +139,7 @@ Always shows changes before applying. Flags dangerous items for manual review.
 | `/quick-rate` | Fast | Surface | Quick ratings |
 | `/audit-context` | Medium | Focused | Token analysis |
 | `/rate-instructions` | Medium | Focused | Instruction quality |
-| `/optimize-commands` | Medium | Focused | Command quality |
+| `/optimize-commands` | Medium | Focused | Command, agent, and skill quality |
 | `/validate-agent` | Fast | Syntax | PASS/WARN/FAIL |
 | `/create-agent` | Fast | N/A | New configuration |
 | `/fix-agent` | Medium | Deep | Auto-repairs |
