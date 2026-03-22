@@ -4,14 +4,19 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.0.1
+**Version:** 2.0.2
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.0.1 — Marketplace Discovery (Current)
+### v2.0.2 — Remove Legacy Install Scripts (Current)
+
+- **Removed legacy install references** — Plugin system is the only install method
+- **Simplified docs** — No more collapsible legacy section in README
+
+### v2.0.1 — Marketplace Discovery
 
 - **Added `marketplace.json`** — Enables remote plugin installation via marketplace system
 - **Updated install flow** — Two-step: add marketplace, then install plugin
@@ -140,6 +145,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Remove legacy install scripts | v2.0.2 |
 | Marketplace discovery | v2.0.1 |
 | Plugin distribution | v2.0.0 |
 | Unified interactive workflow (9→2 commands) | v1.5.0 |

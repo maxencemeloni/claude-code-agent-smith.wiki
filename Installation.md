@@ -55,44 +55,6 @@ claude plugin install agent-smith --scope project
 claude plugin install agent-smith --scope local
 ```
 
-## Legacy Installation
-
-<details>
-<summary>Manual install via install.sh (not recommended)</summary>
-
-### Mac/Linux
-
-```bash
-git clone https://github.com/maxencemeloni/claude-code-agent-smith.git
-cd claude-code-agent-smith
-./install.sh
-```
-
-### Windows
-
-```powershell
-git clone https://github.com/maxencemeloni/claude-code-agent-smith.git
-cd claude-code-agent-smith
-.\install.ps1
-```
-
-### Updating (Legacy)
-
-```bash
-cd claude-code-agent-smith
-git pull
-./install.sh
-```
-
-### Uninstalling (Legacy)
-
-```bash
-./uninstall.sh      # Mac/Linux
-.\uninstall.ps1     # Windows
-```
-
-</details>
-
 ## Troubleshooting
 
 ### Commands not appearing
