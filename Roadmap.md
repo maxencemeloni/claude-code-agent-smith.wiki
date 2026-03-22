@@ -4,14 +4,18 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 1.4.1
+**Version:** 1.4.2
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v1.4.1 — Version Command & Fixes (Current)
+### v1.4.2 — Fix AGENT_SMITH.md Loading in User Projects (Current)
+
+- **Fixed critical bug: rules not loading outside repo** — Commands referenced `AGENT_SMITH.md` locally, but it only existed in the Agent Smith repo. Users running commands in their own projects got improvised analysis without the real scoring rules. Commands now load `AGENT_SMITH.md` from the repo path saved by `install.sh`.
+
+### v1.4.1 — Version Command & Fixes
 
 - **New `/agent-smith-version` command** — Dedicated command to check installed version, fetch latest from GitHub, show changelog, and offer interactive update
 - **Fixed `/analyze-agent` version check** — Explicit tool usage instructions for reliable execution
@@ -116,6 +120,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Fix AGENT_SMITH.md loading in user projects | v1.4.2 |
 | Version command & bug fixes | v1.4.1 |
 | Extended scope & CLI branding | v1.4.0 |
 | Context management advice & developer clarity | v1.3.2 |
