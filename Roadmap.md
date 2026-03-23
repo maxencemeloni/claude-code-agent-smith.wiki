@@ -4,14 +4,20 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.1.0
+**Version:** 2.1.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.1.0 — Parallel Execution Phases (Current)
+### v2.1.1 — Documentation Cleanup & Plugin Update Fix (Current)
+
+- **Fixed plugin update flow** — Marketplace refresh required before plugin update; docs updated with correct two-step command
+- **Cleaned IMPROVEMENTS.md** — Changelog-only; wiki Roadmap is now the single source of truth for planned features
+- **Updated release process** — marketplace.json included in version bumps + post-release verification step
+
+### v2.1.0 — Parallel Execution Phases
 
 - **Parallel fix execution** — Phase 7 now analyzes file dependencies and groups independent fixes into parallel phases for faster execution
 - **Phased execution plan** — Users see which fixes run in parallel vs. sequentially before confirming
@@ -167,6 +173,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Documentation cleanup & plugin update fix | v2.1.1 |
 | Parallel execution phases | v2.1.0 |
 | Delete legacy install/uninstall scripts | v2.0.3 |
 | Remove legacy install references | v2.0.2 |
