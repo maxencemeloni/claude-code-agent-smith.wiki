@@ -4,14 +4,21 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.0.3
+**Version:** 2.1.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.0.3 — Remove Legacy Install Scripts (Current)
+### v2.1.0 — Parallel Execution Phases (Current)
+
+- **Parallel fix execution** — Phase 7 now analyzes file dependencies and groups independent fixes into parallel phases for faster execution
+- **Phased execution plan** — Users see which fixes run in parallel vs. sequentially before confirming
+- **Failure propagation** — Failed fixes automatically skip their dependents with clear reporting
+- **New safety rules** — Phase isolation and fail-safe propagation added to execution phase
+
+### v2.0.3 — Remove Legacy Install Scripts
 
 - **Deleted legacy scripts** — Removed `install.sh`, `install.ps1`, `uninstall.sh`, `uninstall.ps1` from repo
 - **Cleaned up dev commands** — All references now point to plugin install method
@@ -150,6 +157,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Parallel execution phases | v2.1.0 |
 | Delete legacy install/uninstall scripts | v2.0.3 |
 | Remove legacy install references | v2.0.2 |
 | Marketplace discovery | v2.0.1 |
