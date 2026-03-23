@@ -120,6 +120,16 @@ Complete rewrite focused on accuracy and honesty:
 
 ### Near-Term
 
+#### Self-Analysis (Dogfooding)
+- Run Agent Smith on itself as a test and demo
+- Use as a validation step before releases
+- Showcase output in README or examples
+
+#### Examples Directory
+- Sample reports for different project types
+- Example configurations showing best practices
+- Helps new users understand expected output
+
 #### CI/CD Integration
 - GitHub Actions workflow for automated analysis
 - Pre-commit hooks for validation
