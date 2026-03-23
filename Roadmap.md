@@ -4,14 +4,22 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.1.1
+**Version:** 2.1.2
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.1.1 — Documentation Cleanup & Plugin Update Fix (Current)
+### v2.1.2 — Self-Analysis & Config Cleanup (Current)
+
+- **Dogfooded `/analyze-agent`** — Full self-analysis, 11 findings identified and fixed
+- **Completed security deny rules** — Added missing `.p12`, `.pfx`, `credentials*`, `*token*`, `*password*` patterns
+- **Cleaned settings.local.json** — Removed stale/broad allow rules, hardcoded paths
+- **Fixed dev/plugin drift** — Dev create-agent.md synced with plugin version
+- **Portable release command** — Hardcoded wiki path replaced with relative path
+
+### v2.1.1 — Documentation Cleanup & Plugin Update Fix
 
 - **Fixed plugin update flow** — Marketplace refresh required before plugin update; docs updated with correct two-step command
 - **Cleaned IMPROVEMENTS.md** — Changelog-only; wiki Roadmap is now the single source of truth for planned features
@@ -173,6 +181,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Self-analysis & config cleanup | v2.1.2 |
 | Documentation cleanup & plugin update fix | v2.1.1 |
 | Parallel execution phases | v2.1.0 |
 | Delete legacy install/uninstall scripts | v2.0.3 |
