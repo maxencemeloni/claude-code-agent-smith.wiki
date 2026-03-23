@@ -4,14 +4,20 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.3.0
+**Version:** 2.4.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.3.0 — Progress Tracking (Current)
+### v2.4.0 — Configuration Wiring Integrity (Current)
+
+- **Configuration wiring checks (Phase 1d)** — Five new cross-file integrity checks: cross-reference completeness, stale reference detection, orphan detection, context conflict detection, and bidirectional consistency
+- **Wiring Status report section** — Summary table of wiring check results with per-issue details
+- **AGENT_SMITH.md updated** — Wiring checks added to Command & Extension Design pillar
+
+### v2.3.0 — Progress Tracking
 
 - **Score history** — Each analysis saves score data to `.claude/agent-smith-history.json`
 - **Trend indicators** — Report header shows score direction vs last analysis (↑/↓/—)
@@ -175,6 +181,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Configuration wiring integrity | v2.4.0 |
 | Progress tracking | v2.3.0 |
 | Examples directory | v2.2.0 |
 | Self-analysis & config cleanup | v2.1.2 |
