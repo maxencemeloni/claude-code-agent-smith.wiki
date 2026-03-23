@@ -4,14 +4,20 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.1.2
+**Version:** 2.2.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.1.2 — Self-Analysis & Config Cleanup (Current)
+### v2.2.0 — Examples Directory (Current)
+
+- **Examples directory** — Sample reports and starter configs (Node.js, Python, generic)
+- **Real self-analysis report** — Dogfooding output included as reference
+- **Complete deny rules** — All example configs ship with full security patterns
+
+### v2.1.2 — Self-Analysis & Config Cleanup
 
 - **Dogfooded `/analyze-agent`** — Full self-analysis, 11 findings identified and fixed
 - **Completed security deny rules** — Added missing `.p12`, `.pfx`, `credentials*`, `*token*`, `*password*` patterns
@@ -181,6 +187,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Examples directory | v2.2.0 |
 | Self-analysis & config cleanup | v2.1.2 |
 | Documentation cleanup & plugin update fix | v2.1.1 |
 | Parallel execution phases | v2.1.0 |
