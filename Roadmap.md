@@ -4,14 +4,22 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.2.0
+**Version:** 2.3.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.2.0 — Examples Directory (Current)
+### v2.3.0 — Progress Tracking (Current)
+
+- **Score history** — Each analysis saves score data to `.claude/agent-smith-history.json`
+- **Trend indicators** — Report header shows score direction vs last analysis (↑/↓/—)
+- **Regression detection** — Warning when score drops between analyses
+- **Progress History section** — New report section with table of past analyses
+- **Migration notice** — README upgrade instructions for v1.x → v2.x users
+
+### v2.2.0 — Examples Directory
 
 - **Examples directory** — Sample reports and starter configs (Node.js, Python, generic)
 - **Real self-analysis report** — Dogfooding output included as reference
@@ -140,32 +148,12 @@ Complete rewrite focused on accuracy and honesty:
 
 ### Near-Term
 
-#### Self-Analysis (Dogfooding)
-- Run Agent Smith on itself as a test and demo
-- Use as a validation step before releases
-- Showcase output in README or examples
-
-#### Examples Directory
-- Sample reports for different project types
-- Example configurations showing best practices
-- Helps new users understand expected output
-
 #### CI/CD Integration
 - GitHub Actions workflow for automated analysis
 - Pre-commit hooks for validation
 - PR comments with analysis results
 
-#### Progress Tracking
-- Track improvements over time per project
-- Historical score comparisons
-- Regression detection
-
 ### Medium-Term
-
-#### Compare Mode
-- Compare two configurations side-by-side
-- Before/after analysis
-- Diff visualization
 
 #### Cost Calculator
 - Estimate context costs for configurations
@@ -187,6 +175,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Progress tracking | v2.3.0 |
 | Examples directory | v2.2.0 |
 | Self-analysis & config cleanup | v2.1.2 |
 | Documentation cleanup & plugin update fix | v2.1.1 |
