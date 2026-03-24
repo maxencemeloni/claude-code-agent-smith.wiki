@@ -4,14 +4,21 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.4.0
+**Version:** 2.4.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.4.0 — Configuration Wiring Integrity (Current)
+### v2.4.1 — Auto-Memory Conflict Detection (Current)
+
+- **Auto-memory discovery & conflict detection** — Discovers Claude Code auto-memory files and cross-checks them against project configuration for contradictions, stale references, and outdated assumptions
+- **Memory Status report section** — New section showing memory directory status, file count, and detected conflicts
+- **AGENT_SMITH.md scope updated** — Auto-memory added to analysis scope and Instruction Clarity pillar
+- **Development task added** — Report format changes now require example report updates
+
+### v2.4.0 — Configuration Wiring Integrity
 
 - **Configuration wiring checks (Phase 1d)** — Five new cross-file integrity checks: cross-reference completeness, stale reference detection, orphan detection, context conflict detection, and bidirectional consistency
 - **Wiring Status report section** — Summary table of wiring check results with per-issue details
@@ -181,6 +188,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Auto-memory conflict detection | v2.4.1 |
 | Configuration wiring integrity | v2.4.0 |
 | Progress tracking | v2.3.0 |
 | Examples directory | v2.2.0 |
