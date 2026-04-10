@@ -4,14 +4,25 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.4.1
+**Version:** 2.5.0
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.4.1 — Auto-Memory Conflict Detection (Current)
+### v2.5.0 — Cache Efficiency (TEP Integration) (Current)
+
+- **TEP-inspired cache efficiency checks** — Volatile content detection, CLAUDE.md token thresholds, cache-friendly ordering, hardcoded date detection, hook cache impact analysis
+- **Cache Efficiency report section** — Token budget (always-loaded vs on-demand), volatile content audit, CLAUDE.md size assessment, cross-file duplication analysis
+- **`--quick` mode** — Score + Findings + Action Plan without interactive triage
+- **Batch accept** — "Yes to all" option in triage Phase 6
+- **Progress indicators** — `[Phase X/7]` status at each analysis step
+- **Collapsed empty sections** — Optional component sections collapse when all N/A
+- **Action Plan moved up** — Now right after Findings for faster access
+- **UX polish** — `.gitignore` added, CLAUDE.md trimmed, create-agent deny rules completed
+
+### v2.4.1 — Auto-Memory Conflict Detection
 
 - **Auto-memory discovery & conflict detection** — Discovers Claude Code auto-memory files and cross-checks them against project configuration for contradictions, stale references, and outdated assumptions
 - **Memory Status report section** — New section showing memory directory status, file count, and detected conflicts
@@ -188,6 +199,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Cache efficiency (TEP integration) | v2.5.0 |
 | Auto-memory conflict detection | v2.4.1 |
 | Configuration wiring integrity | v2.4.0 |
 | Progress tracking | v2.3.0 |
