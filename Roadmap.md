@@ -4,14 +4,21 @@ Planned features and version history for Agent Smith.
 
 ## Current Status
 
-**Version:** 2.5.0
+**Version:** 2.5.1
 **Status:** Stable, actively maintained
 
 ---
 
 ## Version History
 
-### v2.5.0 — Cache Efficiency (TEP Integration) (Current)
+### v2.5.1 — Documentation & Example Consistency (Current)
+
+- **Regenerated example report** — `self-analysis-v2.5.0.md` replaces the stale v2.1.2 example, matching the current report template with all sections (Wiring Status, Cache Efficiency, Progress History)
+- **Aligned pillar descriptions** — Context Efficiency one-liner now consistent across README.md, CLAUDE.md, and AGENT_SMITH.md
+- **Documented dev/plugin command parity** — CLAUDE.md now explains why `analyze-agent.md` intentionally diverges between dev and plugin directories
+- **Fixed stale references** — Updated IMPROVEMENTS.md example filename reference
+
+### v2.5.0 — Cache Efficiency (TEP Integration)
 
 - **TEP-inspired cache efficiency checks** — Volatile content detection, CLAUDE.md token thresholds, cache-friendly ordering, hardcoded date detection, hook cache impact analysis
 - **Cache Efficiency report section** — Token budget (always-loaded vs on-demand), volatile content audit, CLAUDE.md size assessment, cross-file duplication analysis
@@ -199,6 +206,7 @@ Complete rewrite focused on accuracy and honesty:
 
 | Feature | Version |
 |---------|---------|
+| Documentation & example consistency | v2.5.1 |
 | Cache efficiency (TEP integration) | v2.5.0 |
 | Auto-memory conflict detection | v2.4.1 |
 | Configuration wiring integrity | v2.4.0 |
